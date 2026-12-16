@@ -1,5 +1,4 @@
-package com.abis.employee_management_system;
-
+package com.abis.ems;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
