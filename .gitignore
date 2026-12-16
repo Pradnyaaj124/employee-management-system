@@ -1,0 +1,67 @@
+
+# ==============================
+# Java / Maven
+# ==============================
+*.class
+*.jar
+*.war
+*.ear
+**/target/
+.mvn/wrapper/maven-wrapper.jar
+
+# ==============================
+# Spring Boot
+# ==============================
+HELP.md
+application-local.properties
+
+# ==============================
+# IntelliJ IDEA
+# ==============================
+.idea/
+*.iws
+*.iml
+*.ipr
+
+# ==============================
+# Eclipse / STS
+# ==============================
+.apt_generated/
+.classpath
+.factorypath
+.project
+.settings/
+.springBeans
+.sts4-cache/
+
+# ==============================
+# NetBeans
+# ==============================
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+
+# ==============================
+# VS Code
+# ==============================
+.vscode/
+
+# ==============================
+# React / Node.js
+# ==============================
+node_modules/
+**/node_modules/
+**/dist/
+.env
+.env.*
+!.env.example
+
+# ==============================
+# Operating System
+# ==============================
+.DS_Store
+Thumbs.db
+desktop.ini
