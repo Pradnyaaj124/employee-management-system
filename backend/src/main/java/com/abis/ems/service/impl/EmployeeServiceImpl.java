@@ -1,4 +1,3 @@
-
 package com.abis.ems.service.impl;
 
 import com.abis.ems.dto.EmployeeRequestDTO;
@@ -11,6 +10,9 @@ import com.abis.ems.repository.DepartmentRepository;
 import com.abis.ems.repository.EmployeeRepository;
 import com.abis.ems.service.EmployeeService;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -143,4 +145,74 @@ public class EmployeeServiceImpl implements EmployeeService {
 
         employeeRepository.delete(employee);
     }
+
+
+    // Search Employees by Name or Employee Code
+    @Override
+    @Transactional(readOnly = true)
+    public List<EmployeeResponseDTO> searchEmployees(String keyword) {
+
+        return employeeRepository
+                .findByFullNameContainingIgnoreCaseOrEmployeeCodeContainingIgnoreCase(
+                        keyword, keyword)
+                .stream()
+                .map(EmployeeMapper::toResponseDTO)
+                .toList();
+    }
+
+    // Filter Employees by Department
+    @Override
+    @Transactional(readOnly = true)
+    public List<EmployeeResponseDTO> getEmployeesByDepartment(Long departmentId) {
+
+        return employeeRepository.findByDepartment_Id(departmentId)
+                .stream()
+                .map(EmployeeMapper::toResponseDTO)
+                .toList();
+    }
+
+    // Filter Employees by Status
+    @Override
+    @Transactional(readOnly = true)
+    public List<EmployeeResponseDTO> getEmployeesByStatus(String status) {
+
+        return employeeRepository.findByStatusIgnoreCase(status)
+                .stream()
+                .map(EmployeeMapper::toResponseDTO)
+                .toList();
+    }
+
+    // Sort Employees by Joining Date - Ascending
+    @Override
+    @Transactional(readOnly = true)
+    public List<EmployeeResponseDTO> getEmployeesSortedByJoiningDateAsc() {
+
+        return employeeRepository.findAllByOrderByJoiningDateAsc()
+                .stream()
+                .map(EmployeeMapper::toResponseDTO)
+                .toList();
+    }
+
+    // Sort Employees by Joining Date - Descending
+    @Override
+    @Transactional(readOnly = true)
+    public List<EmployeeResponseDTO> getEmployeesSortedByJoiningDateDesc() {
+
+        return employeeRepository.findAllByOrderByJoiningDateDesc()
+                .stream()
+                .map(EmployeeMapper::toResponseDTO)
+                .toList();
+    }
+
+    // Get Employees with Pagination
+    @Override
+    @Transactional(readOnly = true)
+    public Page<EmployeeResponseDTO> getAllEmployeesPaginated(int page, int size) {
+
+        Pageable pageable = PageRequest.of(page, size);
+
+        return employeeRepository.findAll(pageable)
+                .map(EmployeeMapper::toResponseDTO);
+    }
+
 }

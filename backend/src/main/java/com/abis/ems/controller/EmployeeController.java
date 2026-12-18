@@ -7,6 +7,7 @@ import com.abis.ems.service.EmployeeService;
 
 import jakarta.validation.Valid;
 
+import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -78,4 +79,75 @@ public class EmployeeController {
 
         return ResponseEntity.noContent().build();
     }
+
+
+    // Search Employees by Name or Employee Code
+    @GetMapping("/search")
+    public ResponseEntity<List<EmployeeResponseDTO>> searchEmployees(
+            @RequestParam String keyword) {
+
+        List<EmployeeResponseDTO> employees =
+                employeeService.searchEmployees(keyword);
+
+        return ResponseEntity.ok(employees);
+    }
+
+
+    // Filter Employees by Department ID
+    @GetMapping("/department/{departmentId}")
+    public ResponseEntity<List<EmployeeResponseDTO>> getEmployeesByDepartment(
+            @PathVariable Long departmentId) {
+
+        List<EmployeeResponseDTO> employees =
+                employeeService.getEmployeesByDepartment(departmentId);
+
+        return ResponseEntity.ok(employees);
+    }
+
+
+    // Filter Employees by Status
+    @GetMapping("/status/{status}")
+    public ResponseEntity<List<EmployeeResponseDTO>> getEmployeesByStatus(
+            @PathVariable String status) {
+
+        List<EmployeeResponseDTO> employees =
+                employeeService.getEmployeesByStatus(status);
+
+        return ResponseEntity.ok(employees);
+    }
+
+
+    // Sort Employees by Joining Date - Ascending
+    @GetMapping("/sort/ascending")
+    public ResponseEntity<List<EmployeeResponseDTO>> sortEmployeesAscending() {
+
+        List<EmployeeResponseDTO> employees =
+                employeeService.getEmployeesSortedByJoiningDateAsc();
+
+        return ResponseEntity.ok(employees);
+    }
+
+    // Sort Employees by Joining Date - Descending
+    @GetMapping("/sort/descending")
+    public ResponseEntity<List<EmployeeResponseDTO>> sortEmployeesDescending() {
+
+        List<EmployeeResponseDTO> employees =
+                employeeService.getEmployeesSortedByJoiningDateDesc();
+
+        return ResponseEntity.ok(employees);
+    }
+
+
+    // Get Employees with Pagination
+    @GetMapping("/paginated")
+    public ResponseEntity<Page<EmployeeResponseDTO>> getAllEmployeesPaginated(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "5") int size) {
+
+        Page<EmployeeResponseDTO> employees =
+                employeeService.getAllEmployeesPaginated(page, size);
+
+        return ResponseEntity.ok(employees);
+    }
+
 }

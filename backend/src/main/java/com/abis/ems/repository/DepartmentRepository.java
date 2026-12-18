@@ -7,4 +7,7 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface DepartmentRepository extends JpaRepository<Department, Long> {
 
+    // Check whether department code already exists
+    boolean existsByDepartmentCode(String departmentCode);
+
 }

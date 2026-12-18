@@ -1,18 +1,26 @@
 
 package com.abis.ems.service;
 
-import com.abis.ems.entity.Department;
+import com.abis.ems.dto.DepartmentRequestDTO;
+import com.abis.ems.dto.DepartmentResponseDTO;
+
 import java.util.List;
 
 public interface DepartmentService {
 
-    Department addDepartment(Department department);
+    // Add a new department
+    DepartmentResponseDTO addDepartment(DepartmentRequestDTO department);
 
-    List<Department> getAllDepartments();
+    // Retrieve all departments
+    List<DepartmentResponseDTO> getAllDepartments();
 
-    Department getDepartmentById(Long id);
+    // Retrieve department by ID
+    DepartmentResponseDTO getDepartmentById(Long id);
 
-    Department updateDepartment(Long id, Department department);
+    // Update an existing department
+    DepartmentResponseDTO updateDepartment(Long id, DepartmentRequestDTO department);
 
+    // Delete department by ID
     void deleteDepartment(Long id);
+
 }
