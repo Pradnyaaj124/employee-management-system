@@ -1,0 +1,140 @@
+
+.navbar {
+  height: 100px;
+  width: 100%;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 35px;
+  border-bottom: 1px solid #e2e8f0;
+  box-sizing: border-box;
+}
+
+.navbar-left {
+  display: flex;
+  align-items: center;
+}
+
+.navbar-brand-text h3 {
+  color: #1e293b;
+  font-size: 19px;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.navbar-brand-text span {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.navbar-icon {
+  width: 42px;
+  height: 42px;
+  border: none;
+  background: transparent;
+  color: #475569;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.navbar-icon:hover {
+  background: #f1f5f9;
+  color: #2563eb;
+}
+
+.navbar-profile {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding-left: 25px;
+  border-left: 1px solid #e2e8f0;
+}
+
+.navbar-avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #dbeafe;
+  color: #2563eb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 21px;
+  font-weight: 600;
+}
+
+.navbar-profile-info h4 {
+  color: #1e293b;
+  font-size: 15px;
+  margin-bottom: 5px;
+}
+
+.navbar-profile-info span {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.mobile-menu-button {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    height: 75px;
+    padding: 0 15px;
+  }
+
+  .navbar-left {
+    gap: 10px;
+  }
+
+  .mobile-menu-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border: none;
+    background: transparent;
+    color: #334155;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+
+  .navbar-brand-text h3 {
+    font-size: 15px;
+  }
+
+  .navbar-brand-text span {
+    display: none;
+  }
+
+  .navbar-right {
+    gap: 8px;
+  }
+
+  .navbar-profile {
+    padding-left: 10px;
+    gap: 8px;
+  }
+
+  .navbar-avatar {
+    width: 38px;
+    height: 38px;
+    font-size: 17px;
+  }
+
+  .navbar-profile-info {
+    display: none;
+  }
+}
