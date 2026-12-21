@@ -33,7 +33,7 @@ function AddEmployee() {
     const fetchDepartments = async () => {
       try {
         const response = await axios.get(
-          "http://localhost:8080/api/departments"
+          "https://employee-management-system-hk84.onrender.com/api/departments"
         );
 
         setDepartments(response.data);
@@ -78,7 +78,7 @@ function AddEmployee() {
       };
 
       await axios.post(
-        "http://localhost:8080/api/employees",
+        "https://employee-management-system-hk84.onrender.com/api/employees",
         payload
       );
 

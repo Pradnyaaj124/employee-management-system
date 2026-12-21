@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 import "../styles/DepartmentDetails.css";
 
-const API_URL = "http://localhost:8080/api";
+const API_URL = "https://employee-management-system-hk84.onrender.com/api";
 
 function DepartmentDetails() {
   const { id } = useParams();

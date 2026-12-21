@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import "../styles/Employees.css";
 
-const API_URL = "http://localhost:8080/api";
+const API_URL = "https://employee-management-system-hk84.onrender.com/api";
 
 function Employees() {
   const navigate = useNavigate();

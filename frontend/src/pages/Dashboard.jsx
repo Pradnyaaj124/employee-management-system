@@ -47,7 +47,7 @@ function Dashboard() {
     const fetchDashboard = async () => {
       try {
         const response = await axios.get(
-          "http://localhost:8080/api/dashboard"
+          "https://employee-management-system-hk84.onrender.com/api/dashboard"
         );
 
         setDashboard(response.data);

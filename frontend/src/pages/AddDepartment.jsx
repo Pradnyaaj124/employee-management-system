@@ -4,7 +4,7 @@ import axios from "axios";
 import { ArrowLeft, Building2, Save } from "lucide-react";
 import "../styles/AddDepartment.css";
 
-const API_URL = "http://localhost:8080/api";
+const API_URL = "https://employee-management-system-hk84.onrender.com/api";
 
 function AddDepartment() {
   const navigate = useNavigate();

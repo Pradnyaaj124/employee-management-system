@@ -4,7 +4,7 @@ import axios from "axios";
 import { ArrowLeft, Save } from "lucide-react";
 import "../styles/EditDepartment.css";
 
-const API_URL = "http://localhost:8080/api";
+const API_URL = "https://employee-management-system-hk84.onrender.com/api";
 
 function EditDepartment() {
   const { id } = useParams();
