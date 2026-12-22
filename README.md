@@ -1,394 +1,290 @@
-\# ABIS Workforce ERP – Employee Management System
+# HRManager – Employee Management System
 
+A full-stack Employee Management System developed as part of the **ABIS Internship Program – Java Full Stack Week 1 Project (JFS-W1-001)**.
 
+HRManager is a workforce administration application designed to manage employee records and department information through a user-friendly web interface.
 
-A full-stack Employee Management System developed as part of the ABIS Java Full Stack Developer Internship Program.
+---
 
+## Live Deployment
 
+| Component | Platform | URL |
+|---|---|---|
+| Frontend | Vercel | [HRManager](https://employee-management-system-sage-six.vercel.app/) |
+| Backend | Render | [Backend URL](https://employee-management-system-hk84.onrender.com) |
+| Dashboard API | Render | [Dashboard API](https://employee-management-system-hk84.onrender.com/api/dashboard) |
+| Database | TiDB Cloud | MySQL-compatible cloud database |
 
-The application helps administrators manage employee records, departments, and workforce information through a responsive web interface.
+**Note:** The free Render backend may sleep after inactivity, so the first request may take longer to respond.
 
+---
 
+## Project Links
 
-\## Technologies Used
+| Deliverable | Link |
+|---|---|
+| GitHub Repository | [View Source Code](https://github.com/Pradnyaaj124/employee-management-system) |
+| Live Application | [Open HRManager](https://employee-management-system-sage-six.vercel.app/) |
+| Backend API | [Test Dashboard API](https://employee-management-system-hk84.onrender.com/api/dashboard) |
+| Postman Collection | [View Postman Collection](https://github.com/Pradnyaaj124/employee-management-system/blob/main/ABIS_Workforce_ERP_Postman_Collection.json) |
+| Database Schema | [View schema.sql](https://github.com/Pradnyaaj124/employee-management-system/blob/main/schema.sql) |
 
+---
 
+## Technology Stack
 
-\### Frontend
+- **Frontend:** React.js, Vite, JavaScript, React Router DOM, Axios, Recharts, Lucide React, CSS
+- **Backend:** Java 21, Spring Boot, Spring Data JPA, Hibernate, Maven, RESTful APIs
+- **Database:** MySQL 8 (local development), TiDB Cloud Starter (deployed application)
+- **Tools and Deployment:** IntelliJ IDEA, Visual Studio Code, Postman, Git, GitHub, Render, Vercel
 
-\- React.js
+---
 
-\- Vite
+## Features and Functional Modules
 
-\- JavaScript
+### 1. Workforce Dashboard
 
-\- React Router DOM
+- Displays employee statistics.
+- Displays department count.
+- Department-wise employee distribution chart.
+- Displays recently joined employees.
 
-\- Axios
+### 2. Employee Management
 
-\- Recharts
+- Register new employees.
+- View employee records.
+- View individual employee profiles.
+- Update employee information.
+- Delete employee records.
 
-\- Lucide React
+### 3. Employee Directory
 
-\- CSS
+- Displays employee records in a directory.
+- Search and filter employee records.
+- View individual employee profiles.
 
+### 4. Department Management
 
+- Add departments.
+- View department records.
+- View department details.
+- Update department information.
+- Delete department records.
 
-\### Backend
+### 5. Reports
 
-\- Java 21
+- Employee and department-related reports.
 
-\- Spring Boot
+### 6. Settings
 
-\- Spring Data JPA
+- Application information.
 
-\- Hibernate
+---
 
-\- Maven
-
-\- REST APIs
-
-
-
-\### Database
-
-\- MySQL 8
-
-
-
-\### Development Tools
-
-\- IntelliJ IDEA
-
-\- Visual Studio Code
-
-\- Postman
-
-\- Git and GitHub
-
-
-
-\## Features
-
-
-
-\### 1. Dashboard
-
-\- Total employee statistics
-
-\- Active and inactive employee counts
-
-\- Total departments
-
-\- Department-wise employee distribution chart
-
-\- Recent employee joiners
-
-
-
-\### 2. Employee Management
-
-\- Add new employees
-
-\- View employee directory
-
-\- View individual employee details
-
-\- Edit employee information
-
-\- Delete employee records
-
-\- Search and filter employees
-
-\- Sort and paginate employee records
-
-
-
-\### 3. Department Management
-
-\- Add departments
-
-\- View all departments
-
-\- View department details
-
-\- Edit department information
-
-\- Delete departments
-
-\- View employee count by department
-
-
-
-\### 4. Reports
-
-\- Employee reports
-
-\- Department-wise reports
-
-\- Employee status reports
-
-\- CSV export
-
-
-
-\### 5. Settings
-
-\- Application information
-
-\- Technology stack details
-
-
-
-\## Project Structure
-
-
+## Project Structure
 
 ```text
-
 employee-management-system/
-
 ├── backend/
-
-│   ├── src/
-
-│   │   ├── main/
-
-│   │   │   ├── java/
-
-│   │   │   └── resources/
-
-│   │   └── test/
-
+│   ├── src/main/java/com/abis/ems/
+│   │   ├── config/
+│   │   ├── controller/
+│   │   ├── dto/
+│   │   ├── entity/
+│   │   ├── exception/
+│   │   ├── mapper/
+│   │   ├── repository/
+│   │   └── service/
+│   │       └── impl/
+│   ├── src/main/resources/
 │   └── pom.xml
-
 │
-
 ├── frontend/
-
 │   ├── src/
-
 │   │   ├── components/
-
 │   │   ├── pages/
-
 │   │   ├── services/
-
 │   │   └── styles/
-
+│   ├── index.html
 │   └── package.json
-
 │
-
+├── ABIS_Workforce_ERP_Postman_Collection.json
+├── schema.sql
 ├── .gitignore
-
 └── README.md
-
 ```
 
+---
 
+## Installation and Setup
 
-\## Installation and Setup
+### Prerequisites
 
+- Java JDK 21
+- Node.js and npm
+- MySQL Server 8
+- Git
 
-
-\### Prerequisites
-
-\- Java JDK 21
-
-\- Node.js and npm
-
-\- MySQL Server 8
-
-\- Git
-
-
-
-\### 1. Clone the Repository
-
-
+### 1. Clone the Repository
 
 ```bash
-
 git clone https://github.com/Pradnyaaj124/employee-management-system.git
-
 cd employee-management-system
-
 ```
 
+### 2. Database Configuration
 
-
-\### 2. Database Configuration
-
-
-
-Create a MySQL database:
-
-
+Create the local MySQL database:
 
 ```sql
-
-CREATE DATABASE employee\_management\_system;
-
+CREATE DATABASE employee_management_system;
 ```
 
+Configure the database connection in:
 
-
-Configure the database credentials using environment variables.
-
-
-
-In `backend/src/main/resources/application.properties`:
-
-
+`backend/src/main/resources/application.properties`
 
 ```properties
-
 spring.application.name=employee-management-system
 
-spring.datasource.url=jdbc:mysql://localhost:3306/employee\_management\_system
-
+spring.datasource.url=jdbc:mysql://localhost:3306/employee_management_system
 spring.datasource.username=root
-
-spring.datasource.password=${DB\_PASSWORD}
+spring.datasource.password=${DB_PASSWORD}
 
 spring.jpa.hibernate.ddl-auto=update
-
 spring.jpa.show-sql=true
+spring.jpa.properties.hibernate.format_sql=true
 
-spring.jpa.properties.hibernate.format\_sql=true
-
+server.port=${PORT:8080}
 ```
 
+Set the `DB_PASSWORD` environment variable to your local MySQL password.
 
+Do not commit database passwords or other credentials to GitHub.
 
-Set the `DB\_PASSWORD` environment variable to your MySQL password.
+### 3. Run the Backend
 
+**Windows PowerShell:**
 
-
-\### 3. Run the Backend
-
-
-
-Navigate to the backend directory:
-
-
-
-```bash
-
+```powershell
 cd backend
-
+$env:DB_PASSWORD="your_mysql_password"
+.\mvnw.cmd spring-boot:run
 ```
 
-
-
-Run the Spring Boot application:
-
-
+**macOS/Linux:**
 
 ```bash
-
-.\\mvnw.cmd spring-boot:run
-
+cd backend
+export DB_PASSWORD="your_mysql_password"
+./mvnw spring-boot:run
 ```
-
-
 
 Backend URL:
 
-
-
 `http://localhost:8080`
 
-
-
-\### 4. Run the Frontend
-
-
+### 4. Run the Frontend
 
 Open another terminal:
 
-
-
 ```bash
-
 cd frontend
-
-```
-
-
-
-Install dependencies:
-
-
-
-```bash
-
 npm install
-
-```
-
-
-
-Start the development server:
-
-
-
-```bash
-
 npm run dev
-
 ```
-
-
 
 Frontend URL:
 
-
-
 `http://localhost:5173`
 
+---
 
+## REST API Overview
 
-\## API Modules
+The backend provides REST APIs for employee management, department management and dashboard data.
 
+### Employee APIs
 
+| HTTP Method | Endpoint | Functionality |
+|---|---|---|
+| POST | `/api/employees` | Register an employee |
+| GET | `/api/employees` | Retrieve employee records |
+| GET | `/api/employees/{id}` | Retrieve employee details |
+| PUT | `/api/employees/{id}` | Update employee information |
+| DELETE | `/api/employees/{id}` | Delete an employee |
 
-| Module | Base URL |
+### Department APIs
 
-|---|---|
+| HTTP Method | Endpoint | Functionality |
+|---|---|---|
+| POST | `/api/departments` | Add a department |
+| GET | `/api/departments` | Retrieve department records |
+| GET | `/api/departments/{id}` | Retrieve department details |
+| PUT | `/api/departments/{id}` | Update a department |
+| DELETE | `/api/departments/{id}` | Delete a department |
 
-| Employees | `/api/employees` |
+### Dashboard API
 
-| Departments | `/api/departments` |
+| HTTP Method | Endpoint | Functionality |
+|---|---|---|
+| GET | `/api/dashboard` | Retrieve dashboard statistics |
 
-| Dashboard | `/api/dashboard` |
+---
 
+## Backend Implementation
 
+- Layered architecture with entity, repository, service and controller packages.
+- DTO-based request and response handling.
+- Spring Data JPA and Hibernate for database operations.
+- Employee and Department entity relationship using `@ManyToOne`.
+- REST API development using Spring Boot.
 
-\## Application Highlights
+---
 
+## Database Design
 
+The application uses two main entities:
 
-\- RESTful API architecture
+**Employee**
 
-\- Layered backend architecture
+- ID
+- Employee Code
+- Full Name
+- Email
+- Phone
+- Date of Birth
+- Joining Date
+- Designation
+- Employment Type
+- Status
+- Department ID
 
-\- DTO-based request and response handling
+**Department**
 
-\- Input validation and exception handling
+- ID
+- Department Code
+- Department Name
+- Description
+- Status
 
-\- React component-based frontend
+**Relationship:** One department can have multiple employees, while each employee belongs to one department.
 
-\- Responsive user interface
+Refer to [schema.sql](https://github.com/Pradnyaaj124/employee-management-system/blob/main/schema.sql) for the database schema.
 
-\- MySQL database integration
+---
 
+## Deployment Architecture
 
+The React frontend is deployed on Vercel, the Spring Boot backend is deployed on Render, and the application uses TiDB Cloud as its MySQL-compatible database.
 
-\## Developer
+The frontend communicates with the backend through REST APIs, and the backend handles database operations using Spring Data JPA and Hibernate.
 
+---
 
+## Developer
 
-\*\*Developed as part of the ABIS Java Full Stack Developer Internship Program.\*\*
-
+**Pradnya Jadhav**  
+Java Full Stack Developer Intern  
+ABIS Internship 
+Project ID: JFS-W1-001
