@@ -137,4 +137,34 @@
   .navbar-profile-info {
     display: none;
   }
+
+  .navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.navbar-brand-icon {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #7c3aed, #2563eb);
+}
+
+.navbar-brand-text h3 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.navbar-brand-text span {
+  font-size: 12px;
+  color: #64748b;
+}
+
 }

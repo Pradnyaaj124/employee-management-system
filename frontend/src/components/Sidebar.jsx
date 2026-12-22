@@ -1,6 +1,6 @@
-
 import "../styles/Sidebar.css";
 import { NavLink } from "react-router-dom";
+
 import {
   LayoutDashboard,
   Users,
@@ -8,8 +8,8 @@ import {
   Building2,
   ChartNoAxesCombined,
   Settings,
-  BriefcaseBusiness,
-  X
+  X,
+  UsersRound
 } from "lucide-react";
 
 function Sidebar({ isOpen, onClose }) {
@@ -17,19 +17,28 @@ function Sidebar({ isOpen, onClose }) {
     <aside className={`sidebar ${isOpen ? "sidebar-open" : ""}`}>
 
       <div className="sidebar-logo">
-        <BriefcaseBusiness size={30} />
 
-        <div>
-          <h2>EMS</h2>
+        <div className="brand-logo">
+          <UsersRound size={28} />
+        </div>
+
+        <div className="brand-details">
+          <h2>HRManager</h2>
           <span>Employee Management</span>
         </div>
 
-        <button className="sidebar-close-button" onClick={onClose}>
+        <button
+          className="sidebar-close-button"
+          onClick={onClose}
+          aria-label="Close sidebar"
+        >
           <X size={22} />
         </button>
+
       </div>
 
       <div className="sidebar-menu">
+
         <p className="menu-heading">MAIN MENU</p>
 
         <NavLink to="/" className="nav-link" onClick={onClose}>
@@ -63,10 +72,12 @@ function Sidebar({ isOpen, onClose }) {
           <Settings size={20} />
           <span>Settings</span>
         </NavLink>
+
       </div>
 
       <div className="sidebar-footer">
         <div className="profile-avatar">A</div>
+
         <div>
           <h4>Administrator</h4>
           <span>HR Admin</span>
